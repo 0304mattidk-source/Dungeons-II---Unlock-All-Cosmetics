@@ -1,0 +1,9 @@
+<Project Sdk="NeoRune.Sdk/2.0.0">
+  <PropertyGroup>
+    <NeoRuneModTitle>Unlock All Cosmetics</NeoRuneModTitle>
+    <Version>0.1.0</Version>
+    <NeoRuneModAuthor>0304mattidk-source</NeoRuneModAuthor>
+    <NeoRuneModAuthorUrl>https://github.com/0304mattidk-source</NeoRuneModAuthorUrl>
+    <NeoRuneModDescription>Runtime discovery of cape, pet, and other cosmetic data assets in Minecraft Dungeons II.</NeoRuneModDescription>
+  </PropertyGroup>
+</Project>
