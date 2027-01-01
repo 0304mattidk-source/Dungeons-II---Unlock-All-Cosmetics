@@ -1,0 +1,48 @@
+import json
+import unittest
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parents[1]
+SOURCE = ROOT / "RuntimeMod" / "ModActor.cs"
+PROJECT = ROOT / "RuntimeMod" / "UnlockAllCosmetics.csproj"
+BUILD = ROOT / "scripts" / "build-local.ps1"
+
+
+class RuntimeContractTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.source = SOURCE.read_text(encoding="utf-8")
+        cls.project = PROJECT.read_text(encoding="utf-8")
+        cls.build = BUILD.read_text(encoding="utf-8")
+
+    def test_scans_asset_registry_inside_game_mod_actor(self):
+        self.assertIn("public class ModActor : AActor", self.source)
+        self.assertIn("ReceiveBeginPlay()", self.source)
+        self.assertIn("UAssetRegistryHelpers.GetAssetRegistry()", self.source)
+        self.assertIn("registry.GetAssetsByClass", self.source)
+
+    def test_discovers_cosmetics_by_prefix_not_a_fixed_cape_list(self):
+        self.assertIn('StartsWith("sw_item_cosmetic_cape_")', self.source)
+        self.assertIn('StartsWith("sw_item_cosmetic_pet_")', self.source)
+        self.assertIn('StartsWith("sw_item_cosmetic_")', self.source)
+        self.assertNotIn("Cape_Twisted", self.source)
+        self.assertNotIn("Cape_Nacreous", self.source)
+
+    def test_scan_runs_automatically_and_can_be_repeated_in_game(self):
+        self.assertIn('Timer.Start(this, nameof(ScanCosmetics)', self.source)
+        self.assertIn('[ModSetting.EventButton("rescan"', self.source)
+        self.assertIn('if (id == "rescan")', self.source)
+
+    def test_project_uses_blueprint_loader_compatible_neorune_output(self):
+        self.assertIn('Project Sdk="NeoRune.Sdk/2.0.0"', self.project)
+        self.assertIn("<NeoRuneModTitle>Unlock All Cosmetics</NeoRuneModTitle>", self.project)
+        self.assertIn("NeoRuneInstall=false", self.build)
+
+    def test_packaging_contains_the_three_unreal_package_files(self):
+        for suffix in ("pak", "utoc", "ucas"):
+            self.assertIn(f"UnlockAllCosmetics_P.{suffix}", self.build)
+
+
+if __name__ == "__main__":
+    unittest.main()
