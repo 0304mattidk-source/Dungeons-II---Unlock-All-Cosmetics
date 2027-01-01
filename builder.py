@@ -118,4 +118,7 @@ if __name__ == "__main__":
         sys.exit(1)
     finally:
         if getattr(sys, "frozen", False) and sys.stdin.isatty():
-            input("Press Enter to close.")
+            try:
+                input("Press Enter to close.")
+            except EOFError:
+                pass
