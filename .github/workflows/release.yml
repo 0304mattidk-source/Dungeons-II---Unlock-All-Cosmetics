@@ -32,7 +32,7 @@ jobs:
           python -m pip install pyinstaller==6.16.0
           python -m PyInstaller --clean --onefile --name BuildCosmetics builder.py
           if ($LASTEXITCODE) { throw 'Build failed' }
-          Copy-Item repak.exe,README.md,LICENSE dist
+          Copy-Item repak.exe,WatchCosmetics.cmd,README.md,LICENSE dist
           Copy-Item tools/LICENSE-MIT dist/repak-LICENSE-MIT.txt
           Compress-Archive -Path dist/* -DestinationPath UnlockAllCosmetics-Windows.zip
       - uses: actions/upload-artifact@v4
@@ -56,4 +56,4 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$GITHUB_REF_NAME" UnlockAllCosmetics_P.pak UnlockAllCosmetics-Windows.zip --repo "$GITHUB_REPOSITORY" --verify-tag --prerelease --title "Unlock All Cosmetics $GITHUB_REF_NAME" --notes "Download UnlockAllCosmetics_P.pak and place it in Dungeons/Content/Paks/~mods. The Windows ZIP is optional for rebuilding after game updates. Static snapshot of 9 capes, 4 pets and 33 skins including 25 already available. In-game equipping remains unverified."
+          gh release create "$GITHUB_REF_NAME" UnlockAllCosmetics_P.pak UnlockAllCosmetics-Windows.zip --repo "$GITHUB_REPOSITORY" --verify-tag --prerelease --title "Unlock All Cosmetics $GITHUB_REF_NAME" --notes "Download UnlockAllCosmetics_P.pak and place it in Dungeons/Content/Paks/~mods. For automatic offline updates, extract the Windows ZIP and follow the README for WatchCosmetics.cmd. Requires local FModel settings and an existing Oodle DLL. Static snapshot of 9 capes, 4 pets and 33 skins including 25 already available. In-game equipping remains unverified."

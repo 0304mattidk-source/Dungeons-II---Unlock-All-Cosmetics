@@ -1,5 +1,6 @@
 """Build a cosmetic table override from the user's local game."""
 import argparse
+import offline
 import json
 import os
 from pathlib import Path
@@ -106,13 +107,26 @@ def main():
     parser.add_argument("--repak", type=Path, default=Path(sys.executable if getattr(sys, "frozen", False)
                                                          else __file__).with_name("repak.exe"))
     parser.add_argument("--output-dir", type=Path, default=Path.cwd())
+    parser.add_argument("--watch", action="store_true", help="Update the installed PAK while this window is open")
     args = parser.parse_args()
-    build(args.repak.resolve(), *settings(), args.output_dir.resolve() / OUTPUT)
+    tool = args.repak.resolve()
+    source, key = settings()
+    # repak can download Oodle when absent. Always stage a verified local pair.
+    with tempfile.TemporaryDirectory() as temp:
+        folder = Path(temp)
+        offline.verified_copy(tool.with_name(offline.DLL), folder, offline.DLL)
+        offline.verified_copy(tool, folder, "repak.exe")
+        if args.watch:
+            offline.watch(build, folder / "repak.exe", source, key, OUTPUT)
+        else:
+            build(folder / "repak.exe", source, key, args.output_dir.resolve() / OUTPUT)
 
 
 if __name__ == "__main__":
     try:
         main()
+    except KeyboardInterrupt:
+        print("Stopped.")
     except (OSError, ValueError, KeyError, TypeError) as error:
         print("Build failed:", error)
         sys.exit(1)
