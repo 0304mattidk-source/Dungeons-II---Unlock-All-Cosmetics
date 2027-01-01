@@ -4,6 +4,6 @@
     <Version>0.1.0</Version>
     <NeoRuneModAuthor>0304mattidk-source</NeoRuneModAuthor>
     <NeoRuneModAuthorUrl>https://github.com/0304mattidk-source</NeoRuneModAuthorUrl>
-    <NeoRuneModDescription>Runtime discovery of cape, pet, and other cosmetic data assets in Minecraft Dungeons II.</NeoRuneModDescription>
+    <NeoRuneModDescription>Runtime cosmetic discovery and planned unlocking for capes, hero skins and pets, including research into event, limited-edition, hidden and unused cosmetics.</NeoRuneModDescription>
   </PropertyGroup>
 </Project>
