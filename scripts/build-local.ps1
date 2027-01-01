@@ -44,6 +44,13 @@ if ($LASTEXITCODE -ne 0 -or ($gitRemote -notmatch "github\.com[:/]Dokucraft/Dung
     Stop-Build "For safety, ModKitPath must be a Git clone of https://github.com/Dokucraft/Dungeons-II-Mod-Kit."
 }
 
+
+$expectedKitCommit = "c6bf6487f47130b81757086e14ac614627605e40"
+$actualKitCommit = (& git -C $kitRoot rev-parse HEAD 2>$null).Trim()
+if ($LASTEXITCODE -ne 0 -or $actualKitCommit -ne $expectedKitCommit) {
+    Stop-Build "Unsupported Mod Kit revision. Check out the tested commit $expectedKitCommit as described in README.md."
+}
+
 $metadataPath = Join-Path $repoRoot "Settings\mod_info.json"
 try {
     $metadata = Get-Content -LiteralPath $metadataPath -Raw | ConvertFrom-Json
