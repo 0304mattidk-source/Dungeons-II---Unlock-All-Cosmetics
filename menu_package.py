@@ -29,7 +29,7 @@ if tags != set(re.findall(r'name == "([^"]+)"', source)):
 if "ReceiveBeginPlay" in source or "Timer." in source or source.count("ModSetting.EventButton") != 1:
     raise ValueError("Expected one manual scan button")
 ucas = (sdk / (stem + ".ucas")).read_bytes()
-for token in (b"Scan cosmetics", b"OnButtonPressed", b"GetAssetsByClass", b"Unlock All Cosmetics"):
+for token in (b"Scan cosmetics", b"OnButtonPressed", b"GetAssetsByClass", b"GetAvailableCosmeticOfType", b"GetInventoryItems", b"Unlock All Cosmetics"):
     if token not in ucas:
         raise ValueError(f"Missing scanner metadata: {token}")
 with tempfile.TemporaryDirectory() as temp:

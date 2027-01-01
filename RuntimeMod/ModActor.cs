@@ -1,4 +1,6 @@
 using NeoRune;
+using UE.InventorySystem;
+using UE.SWCoreGameplay;
 using UE.AssetRegistry;
 using UE.CoreUObject;
 using UE.Engine;
@@ -6,7 +8,7 @@ using UE.Engine;
 namespace UnlockAllCosmetics;
 
 [ModSetting.Heading("Cosmetic inventory")]
-[ModSetting.Text("Checks loaded game data against the installed cosmetic tables. New items may need a mod update.")]
+[ModSetting.Text("Scan in camp to compare installed assets with player 1's inventory. Scanning does not grant items.")]
 [ModSetting.EventButton("scan", "Find capes, pets and hero skins", ButtonText = "Scan cosmetics")]
 public class ModActor : AActor, IModSettings
 {
@@ -44,7 +46,30 @@ public class ModActor : AActor, IModSettings
             GameUI.Toast(this, "No cosmetic data found. Try again in camp.", 6f);
             return;
         }
-        GameUI.Toast(this, $"Found {capes} capes, {pets} pets, {skins} skins. Outside this version: {unknown}.", 9f);
+        var player = World.Player(this);
+        if (player == null)
+        {
+            GameUI.Toast(this, $"Assets only: {capes} capes, {pets} pets, {skins} skins. Scan again in camp to check inventory.", 9f);
+            return;
+        }
+        var inventory = UInventoryManagerComponent.GetComponent(player);
+        var game = UGameplayStatics.GetGameInstance(this);
+        if (inventory == null || !inventory.IsItemAssetsLoadComplete() || game == null || game.LocalPlayers.Count == 0)
+        {
+            GameUI.Toast(this, "Inventory not ready. Scan again in camp.", 7f);
+            return;
+        }
+        var local = game.LocalPlayers[0];
+        if (local == null) return;
+        USWCosmeticsUtil.GetAvailableCosmeticOfType(local, GameUI.Tag("SW.Item.Cosmetic.Cape"), out var available);
+        USWCosmeticsUtil.GetAvailableCosmeticOfType(local, GameUI.Tag("SW.Item.Property.Cosmetic.Cape"), out var propertyMatches);
+        int owned = 0;
+        foreach (var item in inventory.GetInventoryItems())
+        {
+            var tag = item.ItemData.TypeTag.TagName.ToString().ToLower();
+            if (tag.StartsWith("sw.item.cosmetic.cape.")) owned++;
+        }
+        GameUI.Toast(this, $"Capes: {capes} assets, {owned} inventory entries. Available tags (item/property): {available.Count}/{propertyMatches.Count}. Assets: {pets} pets, {skins} skins, {unknown} new.", 12f);
     }
 
     bool Known(string name)

@@ -1,6 +1,6 @@
 # Unlock All Cosmetics for Minecraft Dungeons II
 
-[Download the Mods menu edition](https://github.com/0304mattidk-source/Dungeons-II---Unlock-All-Cosmetics/releases/download/v0.5.0/UnlockAllCosmetics-Mods.zip) · [All releases](https://github.com/0304mattidk-source/Dungeons-II---Unlock-All-Cosmetics/releases)
+[Download the Mods menu edition](https://github.com/0304mattidk-source/Dungeons-II---Unlock-All-Cosmetics/releases/download/v0.5.1/UnlockAllCosmetics-Mods.zip) · [All releases](https://github.com/0304mattidk-source/Dungeons-II---Unlock-All-Cosmetics/releases)
 
 ## Mods menu and manual scan
 
@@ -8,7 +8,9 @@
 2. Remove the old standalone UnlockAllCosmetics_P.pak from ~mods. Extract UnlockAllCosmetics-Mods.zip into Dungeons/Content/Paks/~mods. Keep the .pak, .ucas and .utoc together in the UnlockAllCosmetics subfolder.
 3. Restart the game and enter camp. Open Settings → Mods → Unlock All Cosmetics → gear → **Scan cosmetics**.
 
-The button queries the local Asset Registry only when pressed. It counts registered cape, pet and skin data assets. “Outside this version” counts matching names missing from the release tables. This is not a count of owned items. The scan does not rewrite files, grant new items or contact a server. Table overrides load at startup independently of the button. To fully disable them remove the mod folder with the game closed.
+The scan runs only when pressed. In camp it counts registered cosmetics and player 1's cape inventory entries separately. It also queries available tags using both SW.Item.Cosmetic.Cape and SW.Item.Property.Cosmetic.Cape. These are diagnostic counts. A zero may mean the query type is unsupported. In menus without a pawn it reports assets only.
+
+The scan does not grant items. The six table overrides alone have been observed to leave the Collectibles screen showing only owned capes. To fully disable them remove the mod folder with the game closed.
 
 ## Alternative standalone PAK
 
