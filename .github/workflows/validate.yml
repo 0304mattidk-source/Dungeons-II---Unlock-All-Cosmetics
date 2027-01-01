@@ -6,6 +6,7 @@ on:
     paths:
       - "Settings/**"
       - "scripts/**"
+      - "ModSource/**"
       - "tests/**"
       - ".github/workflows/validate.yml"
   pull_request:
