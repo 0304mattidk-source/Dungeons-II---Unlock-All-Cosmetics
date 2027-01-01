@@ -6,11 +6,13 @@ on:
     paths:
       - "Settings/**"
       - "scripts/**"
+      - "tests/**"
       - ".github/workflows/validate.yml"
   pull_request:
     paths:
       - "Settings/**"
       - "scripts/**"
+      - "tests/**"
       - ".github/workflows/validate.yml"
   workflow_dispatch:
 
@@ -18,8 +20,8 @@ permissions:
   contents: read
 
 jobs:
-  validate-metadata:
-    name: Validate mod metadata
+  validate:
+    name: Validate metadata and research tools
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -30,5 +32,10 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Validate mod_info.json
+      - name: Validate mod metadata
         run: python scripts/validate_mod_info.py
+
+      - name: Run unit tests
+        env:
+          PYTHONPATH: scripts
+        run: python -m unittest discover -s tests -v
