@@ -26,22 +26,11 @@ jobs:
       - run: python -m unittest -v
       - name: Build and verify ready-to-install PAK
         run: python release.py
-      - name: Build Windows distribution
-        shell: pwsh
-        run: |
-          python -m pip install pyinstaller==6.16.0
-          python -m PyInstaller --clean --onefile --name BuildCosmetics builder.py
-          if ($LASTEXITCODE) { throw 'Build failed' }
-          Copy-Item repak.exe,WatchCosmetics.cmd,README.md,LICENSE dist
-          Copy-Item tools/LICENSE-MIT dist/repak-LICENSE-MIT.txt
-          Compress-Archive -Path dist/* -DestinationPath UnlockAllCosmetics-Windows.zip
       - uses: actions/upload-artifact@v4
         with:
-          name: windows
+          name: cosmetics-pak
           if-no-files-found: error
-          path: |
-            UnlockAllCosmetics_P.pak
-            UnlockAllCosmetics-Windows.zip
+          path: UnlockAllCosmetics_P.pak
   publish:
     needs: package
     if: startsWith(github.ref, 'refs/tags/v')
@@ -51,9 +40,9 @@ jobs:
     steps:
       - uses: actions/download-artifact@v4
         with:
-          name: windows
+          name: cosmetics-pak
       - name: Publish prerelease
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$GITHUB_REF_NAME" UnlockAllCosmetics_P.pak UnlockAllCosmetics-Windows.zip --repo "$GITHUB_REPOSITORY" --verify-tag --prerelease --title "Unlock All Cosmetics $GITHUB_REF_NAME" --notes "Download UnlockAllCosmetics_P.pak and place it in Dungeons/Content/Paks/~mods. For automatic offline updates, extract the Windows ZIP and follow the README for WatchCosmetics.cmd. Requires local FModel settings and an existing Oodle DLL. Static snapshot of 9 capes, 4 pets and 33 skins including 25 already available. In-game equipping remains unverified."
+          gh release create "$GITHUB_REF_NAME" UnlockAllCosmetics_P.pak --repo "$GITHUB_REPOSITORY" --verify-tag --prerelease --title "Unlock All Cosmetics $GITHUB_REF_NAME" --notes "Single-file mod. Close the game and place UnlockAllCosmetics_P.pak in Dungeons/Content/Paks/~mods. No launcher, scanner or loader required. Same cosmetic tables as v0.4.0. Replace the file when updated tables are released. In-game equipping remains unverified."
