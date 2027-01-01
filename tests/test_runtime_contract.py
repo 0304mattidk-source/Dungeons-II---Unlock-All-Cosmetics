@@ -1,20 +1,18 @@
-import json
 import unittest
 from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = ROOT / "RuntimeMod" / "ModActor.cs"
-PROJECT = ROOT / "RuntimeMod" / "UnlockAllCosmetics.csproj"
-BUILD = ROOT / "scripts" / "build-local.ps1"
 
 
 class RuntimeContractTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.source = SOURCE.read_text(encoding="utf-8")
-        cls.project = PROJECT.read_text(encoding="utf-8")
-        cls.build = BUILD.read_text(encoding="utf-8")
+        cls.source = (ROOT / "RuntimeMod" / "ModActor.cs").read_text(encoding="utf-8")
+        cls.project = (ROOT / "RuntimeMod" / "UnlockAllCosmetics.csproj").read_text(encoding="utf-8")
+        cls.build = (ROOT / "scripts" / "build-local.ps1").read_text(encoding="utf-8")
+        cls.readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        cls.release = (ROOT / ".github" / "workflows" / "release.yml").read_text(encoding="utf-8")
 
     def test_scans_asset_registry_inside_game_mod_actor(self):
         self.assertIn("public class ModActor : AActor", self.source)
@@ -33,6 +31,17 @@ class RuntimeContractTests(unittest.TestCase):
         self.assertIn('Timer.Start(this, nameof(ScanCosmetics)', self.source)
         self.assertIn('[ModSetting.EventButton("rescan"', self.source)
         self.assertIn('if (id == "rescan")', self.source)
+
+    def test_release_workflow_builds_and_uploads_zip(self):
+        self.assertIn('tags:', self.release)
+        self.assertIn('runs-on: windows-latest', self.release)
+        self.assertIn('setup-dotnet@v4', self.release)
+        self.assertIn('Release/UnlockAllCosmetics.zip', self.release)
+        self.assertIn('softprops/action-gh-release@v2', self.release)
+
+    def test_requested_feature_scope_is_preserved_in_documentation(self):
+        for phrase in ("available capes", "hero skins", "pets", "event and limited-edition", "hidden and unused"):
+            self.assertIn(phrase.lower(), self.readme.lower())
 
     def test_project_uses_blueprint_loader_compatible_neorune_output(self):
         self.assertIn('Project Sdk="NeoRune.Sdk/2.0.0"', self.project)
