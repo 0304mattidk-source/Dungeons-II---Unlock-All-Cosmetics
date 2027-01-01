@@ -1,24 +1,13 @@
-# Local third-party tools (downloaded separately; do not commit)
-.tooling/
+# .NET / NeoRune build output
+**/bin/
+**/obj/
+RuntimeMod/.vs/
+RuntimeMod/.idea/
 
-# Unreal Engine generated files
-Binaries/
-DerivedDataCache/
-Intermediate/
-Saved/
+# Local developer configuration and tools
+.tooling/
 .vs/
 .idea/
 
-# Python
-__pycache__/
-*.py[cod]
-.pytest_cache/
-
-# Local machine paths from the Mod Kit
-Settings/editor_directory.txt
-Settings/game_directory.txt
-
-# Generated outputs
-Exported\ Textures/
+# Generated release output
 Release/
-cosmetic-audit.json
