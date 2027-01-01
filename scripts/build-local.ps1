@@ -61,6 +61,15 @@ if (-not $metadata.id) {
     Stop-Build 'Settings/mod_info.json must contain a non-empty "id".'
 }
 
+# Automatically inventory the installed game's cosmetic assets before packaging.
+$scannerPath = Join-Path $repoRoot "scripts\scan_game_cosmetics.py"
+$auditPath = Join-Path $repoRoot "cosmetic-audit.json"
+Write-Host "Scanning the installed game's Asset Registry for cosmetics..."
+& python $scannerPath --mod-kit-path $kitRoot --output $auditPath
+if ($LASTEXITCODE -ne 0) {
+    Stop-Build "The automatic cosmetic asset scan failed. Check the Mod Kit and game directory settings."
+}
+
 # Require real mod source before running the Unreal cooker. This avoids publishing an empty/no-op package.
 $sourceMap = [ordered]@{
     "Dungeons" = "Dungeons"
