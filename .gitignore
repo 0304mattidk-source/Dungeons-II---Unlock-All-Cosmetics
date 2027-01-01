@@ -1,3 +1,6 @@
+# Local third-party tools (downloaded separately; do not commit)
+.tooling/
+
 # Unreal Engine generated files
 Binaries/
 DerivedDataCache/
@@ -9,6 +12,7 @@ Saved/
 # Python
 __pycache__/
 *.py[cod]
+.pytest_cache/
 
 # Local machine paths from the Mod Kit
 Settings/editor_directory.txt
@@ -17,3 +21,4 @@ Settings/game_directory.txt
 # Generated outputs
 Exported\ Textures/
 Release/
+cosmetic-audit.json
