@@ -6,6 +6,7 @@ on:
     paths:
       - "Settings/**"
       - "RuntimeMod/**"
+      - ".github/workflows/release.yml"
       - "scripts/**"
       - "tests/**"
       - ".github/workflows/validate.yml"
