@@ -96,10 +96,6 @@ public class ModActor : AActor, IModSettings
             }
         }
 
-        capes.Sort();
-        pets.Sort();
-        heroSkins.Sort();
-        otherCosmetics.Sort();
 
         Log.Write($"[UnlockAllCosmetics] Runtime scan complete in {World.LevelName(this)}.");
         Log.Write($"[UnlockAllCosmetics] Found {capes.Count} cape assets, {pets.Count} pet assets, {heroSkins.Count} hero skin assets, and {otherCosmetics.Count} other cosmetic assets.");
@@ -171,7 +167,6 @@ public class ModActor : AActor, IModSettings
             }
         }
 
-        matches.Sort();
         Log.Write($"[UnlockAllCosmetics] Full Asset Registry audit inspected {allAssets.Count} registered assets.");
         Log.Write($"[UnlockAllCosmetics] Full audit found {capes} capes, {pets} pets, {skins} hero skins and {otherCosmetics} other cosmetics.");
 
