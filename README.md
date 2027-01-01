@@ -95,6 +95,30 @@ The script verifies the Mod Kit, copies this project's metadata and source folde
 
 Do not commit the game's original archives, executables, extracted proprietary assets, encryption keys, or personal installation paths.
 
+## Automatic in-game asset discovery
+
+The project now includes `scripts/scan_game_cosmetics.py`. It can inspect the installed game's cooked Asset Registry automatically using the local Mod Kit's `repak.exe` and `retoc.exe` tools. It looks for package names beginning with:
+
+- `SW_Item_Cosmetic_Cape_`
+- `SW_Item_Cosmetic_Pet_`
+- `SW_Item_Cosmetic_` (other cosmetic candidates)
+
+Run it on Windows after configuring the Mod Kit's `Settings/game_directory.txt`:
+
+```powershell
+python scripts/scan_game_cosmetics.py --mod-kit-path ".tooling\Dungeons-II-Mod-Kit" --output cosmetic-audit.json
+```
+
+You can also scan an FModel-exported directory:
+
+```powershell
+python scripts/scan_game_cosmetics.py --asset-directory "D:\FModel\Output" --output cosmetic-audit.json
+```
+
+The scanner only reads the cooked Asset Registry or exported filenames. It does not modify the game. The name match is a discovery hint, not proof that an item is complete or can be unlocked.
+
+This is an automatic **pre-build scan**, not yet a live scan running inside the game. Runtime discovery would require a tested Unreal Blueprint/native implementation using the game's mounted Asset Registry / Asset Manager. The actual unlock behavior still has to be researched and implemented separately.
+
 ## Cosmetic reference audit
 
 The scanner is a **read-only heuristic**, not an unlocker. Point it at a folder of assets you have already made available for inspection:
