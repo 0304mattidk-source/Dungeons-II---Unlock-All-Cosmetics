@@ -5,13 +5,14 @@ on:
     branches: [main]
     paths:
       - "Settings/**"
+      - "RuntimeMod/**"
       - "scripts/**"
-      - "ModSource/**"
       - "tests/**"
       - ".github/workflows/validate.yml"
   pull_request:
     paths:
       - "Settings/**"
+      - "RuntimeMod/**"
       - "scripts/**"
       - "tests/**"
       - ".github/workflows/validate.yml"
@@ -22,7 +23,7 @@ permissions:
 
 jobs:
   validate:
-    name: Validate metadata and research tools
+    name: Validate metadata and runtime scanner
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -36,7 +37,7 @@ jobs:
       - name: Validate mod metadata
         run: python scripts/validate_mod_info.py
 
-      - name: Run unit tests
+      - name: Run source contract tests
         env:
           PYTHONPATH: scripts
         run: python -m unittest discover -s tests -v
