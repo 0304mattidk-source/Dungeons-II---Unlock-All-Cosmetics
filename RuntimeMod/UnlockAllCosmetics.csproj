@@ -1,0 +1,9 @@
+<Project Sdk="NeoRune.Sdk/2.0.0">
+  <PropertyGroup>
+    <NeoRuneModTitle>Unlock All Cosmetics</NeoRuneModTitle>
+    <Version>0.5.0</Version>
+    <NeoRuneModAuthor>0304mattidk-source</NeoRuneModAuthor>
+    <NeoRuneModDescription>Scan the current game for capes, pets and skins. The cosmetic table overrides apply separately at startup.</NeoRuneModDescription>
+    <NeoRuneInstall>false</NeoRuneInstall>
+  </PropertyGroup>
+</Project>

@@ -1,16 +1,18 @@
 # Unlock All Cosmetics for Minecraft Dungeons II
 
-[Download UnlockAllCosmetics_P.pak](https://github.com/0304mattidk-source/Dungeons-II---Unlock-All-Cosmetics/releases/download/v0.4.1/UnlockAllCosmetics_P.pak) · [All releases](https://github.com/0304mattidk-source/Dungeons-II---Unlock-All-Cosmetics/releases)
+[Download the Mods menu edition](https://github.com/0304mattidk-source/Dungeons-II---Unlock-All-Cosmetics/releases/download/v0.5.0/UnlockAllCosmetics-Mods.zip) · [All releases](https://github.com/0304mattidk-source/Dungeons-II---Unlock-All-Cosmetics/releases)
 
-## Install one file
+## Mods menu and manual scan
 
-1. Close Minecraft Dungeons II. If you previously used WatchCosmetics, close its window.
-2. Place **UnlockAllCosmetics_P.pak** in `Dungeons/Content/Paks/~mods` under the game installation. Create the folder if needed. Keep only one copy.
-3. Launch the game normally and check the cape, pet and skin menus.
+1. Close the game and any previous watcher. Keep Blueprint Loader 2.x installed.
+2. Remove the old standalone UnlockAllCosmetics_P.pak from ~mods. Extract UnlockAllCosmetics-Mods.zip into Dungeons/Content/Paks/~mods. Keep the .pak, .ucas and .utoc together in the UnlockAllCosmetics subfolder.
+3. Restart the game and enter camp. Open Settings → Mods → Unlock All Cosmetics → gear → **Scan cosmetics**.
 
-No external program, Blueprint Loader, FModel or background scanner is required. If you already installed the v0.4.0 PAK, keep it. The cosmetic settings are identical.
+The button queries the local Asset Registry only when pressed. It counts registered cape, pet and skin data assets. “Outside this version” counts matching names missing from the release tables. This is not a count of owned items. The scan does not rewrite files, grant new items or contact a server. Table overrides load at startup independently of the button. To fully disable them remove the mod folder with the game closed.
 
-To uninstall, close the game and remove this PAK. Other mods that replace the same tables may conflict.
+## Alternative standalone PAK
+
+Choose just one edition. The separate UnlockAllCosmetics_P.pak has the same six data tables without the Mods menu. Place it directly in ~mods. No loader required.
 
 ## What changes
 
@@ -22,4 +24,4 @@ Package contents have been verified against the inspected WinGDK installation. I
 
 ## Development
 
-GitHub Actions runs the tests, builds the PAK with repak 0.2.3 and reads back every entry. Version tags publish a single PAK. Update the JSON overrides and expected inventory in release.py when supporting new game content. The local scanning tools remain in source for development only.
+GitHub Actions runs the tests, builds the PAK with repak 0.2.3 and reads back every entry. Version tags publish both editions. The menu edition uses NeoRune.Sdk 2.0.0 and .NET 10. Run python release.py, dotnet build RuntimeMod -c Release and python menu_package.py in that order. Update the JSON overrides and expected inventory in release.py when supporting new game content. The local scanning tools remain in source for development only.

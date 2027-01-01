@@ -26,11 +26,18 @@ jobs:
       - run: python -m unittest -v
       - name: Build and verify ready-to-install PAK
         run: python release.py
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - run: dotnet build RuntimeMod -c Release -p:NeoRuneInstall=false
+      - run: python menu_package.py
       - uses: actions/upload-artifact@v4
         with:
           name: cosmetics-pak
           if-no-files-found: error
-          path: UnlockAllCosmetics_P.pak
+          path: |
+            UnlockAllCosmetics_P.pak
+            UnlockAllCosmetics-Mods.zip
   publish:
     needs: package
     if: startsWith(github.ref, 'refs/tags/v')
@@ -45,4 +52,4 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$GITHUB_REF_NAME" UnlockAllCosmetics_P.pak --repo "$GITHUB_REPOSITORY" --verify-tag --prerelease --title "Unlock All Cosmetics $GITHUB_REF_NAME" --notes "Single-file mod. Close the game and place UnlockAllCosmetics_P.pak in Dungeons/Content/Paks/~mods. No launcher, scanner or loader required. Same cosmetic tables as v0.4.0. Replace the file when updated tables are released. In-game equipping remains unverified."
+          gh release create "$GITHUB_REF_NAME" UnlockAllCosmetics-Mods.zip UnlockAllCosmetics_P.pak --repo "$GITHUB_REPOSITORY" --verify-tag --prerelease --title "Unlock All Cosmetics $GITHUB_REF_NAME" --notes "Choose ONE download. For the Mods menu and manual Scan cosmetics button use UnlockAllCosmetics-Mods.zip with Blueprint Loader 2.x. Close the game, remove the old standalone mod PAK and extract the ZIP into Dungeons/Content/Paks/~mods. The standalone PAK is data-only. Scanning reports assets and does not unlock newly detected items. In-game behavior unverified."
