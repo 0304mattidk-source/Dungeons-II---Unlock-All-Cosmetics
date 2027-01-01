@@ -2,7 +2,13 @@
 
 Experimental local mod for Windows x64, inspired by [the original Dungeons mod](https://www.curseforge.com/minecraft-dungeons/mods/unlock-all-cosmetics). Replaces the earlier registry scanner. No Blueprint Loader required.
 
-## Installation
+## Direct installation
+
+Download **UnlockAllCosmetics_P.pak** from [Releases](https://github.com/0304mattidk-source/Dungeons-II---Unlock-All-Cosmetics/releases). Close the game and put the file in `Dungeons/Content/Paks/~mods`. Create the folder if needed. No FModel or ZIP required for this option.
+
+**After game updates** the installed PAK stays unchanged. It can hide new entries in tables it replaces. Remove the old PAK and either download an updated one or reuse the optional Windows builder below. It scans the current base and numbered feature tables on each run. New table formats or categories may require a builder update.
+
+## Optional local rebuild
 
 1. Open your Dungeons II Paks folder in FModel. Confirm that the game archive loads and its tables are readable. Leave this folder selected and close FModel to save settings.
 2. Extract the entire [release ZIP](https://github.com/0304mattidk-source/Dungeons-II---Unlock-All-Cosmetics/releases) to a writable folder and run BuildCosmetics.exe. Keep repak.exe next to it.
@@ -21,4 +27,4 @@ The package was read back and checked locally. Equipping, persistence and multip
 
 ## Development
 
-Place repak 0.2.3 beside builder.py. Run `python -m unittest -v` for synthetic tests or `python builder.py` to build locally with FModel configured. Tagging v* runs the Windows tests and packages the builder for a GitHub prerelease. Game data stays local.
+Place repak 0.2.3 beside builder.py. Run `python -m unittest -v` for synthetic tests or `python builder.py` to build locally with FModel configured. Tagging v* runs the Windows tests and packages the builder for a GitHub prerelease. GitHub Actions runs release.py to pack and verify the six JSON overrides in overrides/. Refresh those files and review the expected inventory before tagging a new snapshot. The archive contains configuration and asset references only. The local builder never uploads its output.

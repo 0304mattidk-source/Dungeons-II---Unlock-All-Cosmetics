@@ -1,0 +1,140 @@
+[
+  {
+    "Name": "Nacreous",
+    "CapeData": {},
+    "TypeTag": {
+      "TagName": "SW.Item.Cosmetic.Cape.Nacreous"
+    },
+    "Traits": {
+      "GameplayTags": [
+        {
+          "TagName": "SW.Property.Spawnable"
+        },
+        {
+          "TagName": "SW.Item.Property.Cosmetic.Cape"
+        },
+        {
+          "TagName": "SW.Item.Cosmetic.Cape.Base"
+        },
+        {
+          "TagName": "SW.Item.Property.Significant"
+        }
+      ],
+      "ParentTags": [
+        {
+          "TagName": "SW.Property"
+        },
+        {
+          "TagName": "SW"
+        },
+        {
+          "TagName": "SW.Item.Property.Cosmetic"
+        },
+        {
+          "TagName": "SW.Item.Property"
+        },
+        {
+          "TagName": "SW.Item"
+        },
+        {
+          "TagName": "SW.Item.Cosmetic.Cape"
+        },
+        {
+          "TagName": "SW.Item.Cosmetic"
+        }
+      ]
+    },
+    "IconReference": "/R3/Spicewood/Art/Characters/Player/Capes/NacreousCape/T_UI_Cape_Nacreous_Icon.T_UI_Cape_Nacreous_Icon",
+    "TypeTextData": {
+      "Texts": {
+        "(TagName=\"SW.TextEntry.Name\")": {
+          "Text": "LOCTABLE(\"DT_R3ItemDefinitionCape.csv\", \"SW_Item_Cosmetic_Cape_Nacreous_SW_TextEntry_Name\")",
+          "DynamicDataGetterFunction": {
+            "TagName": "None"
+          }
+        },
+        "(TagName=\"SW.TextEntry.Description\")": {
+          "Text": "LOCTABLE(\"DT_R3ItemDefinitionCape.csv\", \"SW_Item_Cosmetic_Cape_Nacreous_SW_TextEntry_Description\")",
+          "DynamicDataGetterFunction": {
+            "TagName": "None"
+          }
+        }
+      }
+    },
+    "AvailabilityData": {
+      "bAlwaysAvailable": true,
+      "UpsellProduct": {
+        "TagName": "None"
+      }
+    }
+  },
+  {
+    "Name": "SnowGolem",
+    "CapeData": {},
+    "TypeTag": {
+      "TagName": "SW.Item.Cosmetic.Cape.SnowGolem"
+    },
+    "Traits": {
+      "GameplayTags": [
+        {
+          "TagName": "SW.Property.Spawnable"
+        },
+        {
+          "TagName": "SW.Item.Property.Cosmetic.Cape"
+        },
+        {
+          "TagName": "SW.Item.Cosmetic.Cape.Base"
+        },
+        {
+          "TagName": "SW.Item.Property.Significant"
+        }
+      ],
+      "ParentTags": [
+        {
+          "TagName": "SW.Property"
+        },
+        {
+          "TagName": "SW"
+        },
+        {
+          "TagName": "SW.Item.Property.Cosmetic"
+        },
+        {
+          "TagName": "SW.Item.Property"
+        },
+        {
+          "TagName": "SW.Item"
+        },
+        {
+          "TagName": "SW.Item.Cosmetic.Cape"
+        },
+        {
+          "TagName": "SW.Item.Cosmetic"
+        }
+      ]
+    },
+    "IconReference": "/R3/Spicewood/Art/Characters/Player/Capes/SnowGolemCape/T_UI_Cape_SnowGolem_Icon.T_UI_Cape_SnowGolem_Icon",
+    "TypeTextData": {
+      "Texts": {
+        "(TagName=\"SW.TextEntry.Name\")": {
+          "Text": "LOCTABLE(\"DT_R3ItemDefinitionCape.csv\", \"SW_Item_Cosmetic_Cape_SnowGolem_SW_TextEntry_Name\")",
+          "DynamicDataGetterFunction": {
+            "TagName": "None"
+          }
+        },
+        "(TagName=\"SW.TextEntry.Description\")": {
+          "Text": "LOCTABLE(\"DT_R3ItemDefinitionCape.csv\", \"SW_Item_Cosmetic_Cape_SnowGolem_SW_TextEntry_Description\")",
+          "DynamicDataGetterFunction": {
+            "TagName": "None"
+          }
+        }
+      }
+    },
+    "AvailabilityData": {
+      "bAlwaysAvailable": true,
+      "UpsellProduct": {
+        "TagName": "None"
+      }
+    }
+  }
+]

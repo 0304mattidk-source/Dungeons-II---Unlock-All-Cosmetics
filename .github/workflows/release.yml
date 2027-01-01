@@ -24,6 +24,8 @@ jobs:
           Expand-Archive repak.zip tools
           Copy-Item tools/repak.exe .
       - run: python -m unittest -v
+      - name: Build and verify ready-to-install PAK
+        run: python release.py
       - name: Build Windows distribution
         shell: pwsh
         run: |
@@ -36,7 +38,10 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: windows
-          path: UnlockAllCosmetics-Windows.zip
+          if-no-files-found: error
+          path: |
+            UnlockAllCosmetics_P.pak
+            UnlockAllCosmetics-Windows.zip
   publish:
     needs: package
     if: startsWith(github.ref, 'refs/tags/v')
@@ -51,4 +56,4 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$GITHUB_REF_NAME" UnlockAllCosmetics-Windows.zip --repo "$GITHUB_REPOSITORY" --verify-tag --prerelease --title "Unlock All Cosmetics $GITHUB_REF_NAME" --notes "Windows x64 local PAK builder. Configure FModel for Dungeons II, extract the ZIP, run BuildCosmetics.exe and copy UnlockAllCosmetics_P.pak into Dungeons/Content/Paks/~mods. Package structure verified. In-game availability and equipping remain unverified."
+          gh release create "$GITHUB_REF_NAME" UnlockAllCosmetics_P.pak UnlockAllCosmetics-Windows.zip --repo "$GITHUB_REPOSITORY" --verify-tag --prerelease --title "Unlock All Cosmetics $GITHUB_REF_NAME" --notes "Download UnlockAllCosmetics_P.pak and place it in Dungeons/Content/Paks/~mods. The Windows ZIP is optional for rebuilding after game updates. Static snapshot of 9 capes, 4 pets and 33 skins including 25 already available. In-game equipping remains unverified."

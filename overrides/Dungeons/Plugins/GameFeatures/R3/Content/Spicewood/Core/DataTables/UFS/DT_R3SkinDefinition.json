@@ -1,0 +1,30 @@
+[
+  {
+    "Name": "Pearl",
+    "TypeTag": {
+      "TagName": "SW.Skin.Pearl"
+    },
+    "AvatarMaterial": "/R3/Spicewood/Art/Characters/Player/Skins/Pearl/MI_Pearl_Skin.MI_Pearl_Skin",
+    "PortraitMaterial": "/R3/Spicewood/Art/Characters/Player/Skins/Pearl/MI_Pearl_PlayerPortrait.MI_Pearl_PlayerPortrait",
+    "PoseTexture": "/R3/Spicewood/Art/Characters/Player/Skins/Pearl/T_Pearl_Skin_Icon.T_Pearl_Skin_Icon",
+    "SkinMetaData": {
+      "bIsDefault": false
+    },
+    "AvailabilityData": {
+      "bAlwaysAvailable": true,
+      "UpsellProduct": {
+        "TagName": "None"
+      }
+    },
+    "TypeTextData": {
+      "Texts": {
+        "(TagName=\"SW.TextEntry.Name\")": {
+          "Text": "LOCTABLE(\"DT_R3SkinDefinition.csv\", \"SW_Skin_Pearl_SW_TextEntry_Name\")",
+          "DynamicDataGetterFunction": {
+            "TagName": "None"
+          }
+        }
+      }
+    }
+  }
+]

@@ -1,0 +1,212 @@
+[
+  {
+    "Name": "BabyNuzzle",
+    "TypeTag": {
+      "TagName": "SW.Item.Cosmetic.Pet.BabyNuzzle"
+    },
+    "Traits": {
+      "GameplayTags": [
+        {
+          "TagName": "SW.Property.Spawnable"
+        },
+        {
+          "TagName": "SW.Item.Property.Cosmetic.Pet"
+        },
+        {
+          "TagName": "SW.Item.Property.Significant"
+        }
+      ],
+      "ParentTags": [
+        {
+          "TagName": "SW.Property"
+        },
+        {
+          "TagName": "SW"
+        },
+        {
+          "TagName": "SW.Item.Property.Cosmetic"
+        },
+        {
+          "TagName": "SW.Item.Property"
+        },
+        {
+          "TagName": "SW.Item"
+        }
+      ]
+    },
+    "IconReference": "/R3/Spicewood/Art/Characters/Friendlies/BabyHerd/T_UI_Pet_Baby_Herd_Icon.T_UI_Pet_Baby_Herd_Icon",
+    "KeyValues": [
+      {
+        "TypeTag": {
+          "TagName": "SW.KeyValue.PetTag"
+        },
+        "Type": "GameplayTag",
+        "GameplayTag": {
+          "TagName": "SW.Mob.Pet.BabyNuzzle"
+        }
+      }
+    ],
+    "TypeTextData": {
+      "Texts": {
+        "(TagName=\"SW.TextEntry.Name\")": {
+          "Text": "LOCTABLE(\"DT_R3ItemDefinitionPet.csv\", \"SW_Item_Cosmetic_Pet_BabyNuzzle_SW_TextEntry_Name\")",
+          "DynamicDataGetterFunction": {
+            "TagName": "None"
+          }
+        },
+        "(TagName=\"SW.TextEntry.Description\")": {
+          "Text": "LOCTABLE(\"DT_R3ItemDefinitionPet.csv\", \"SW_Item_Cosmetic_Pet_BabyNuzzle_SW_TextEntry_Description\")",
+          "DynamicDataGetterFunction": {
+            "TagName": "None"
+          }
+        }
+      }
+    },
+    "GrantedAbilities": [
+      {
+        "Ability": "/Script/SpicewoodGAS.GA_SpawnPet",
+        "AbilityCallsign": {
+          "TagName": "SW.AbilityCallsign.Pet.BabyNuzzle"
+        },
+        "ActivationBoundToGrantingUID": false,
+        "EnhancedInputTag": {
+          "TagName": "None"
+        },
+        "GameplayEffect": {},
+        "SpecificKeyValues": [
+          {
+            "TypeTag": {
+              "TagName": "SW.KeyValue.PetTag"
+            },
+            "Type": "GameplayTag",
+            "GameplayTag": {
+              "TagName": "SW.Mob.Pet.BabyNuzzle"
+            }
+          },
+          {
+            "TypeTag": {
+              "TagName": "SW.KeyValue.SpawnGameplayCue"
+            },
+            "Type": "GameplayTag",
+            "GameplayTag": {
+              "TagName": "None"
+            }
+          },
+          {
+            "TypeTag": {
+              "TagName": "SW.KeyValue.SpawnDistanceOffset"
+            },
+            "Type": "Float",
+            "Float": 0
+          },
+          {
+            "TypeTag": {
+              "TagName": "SW.KeyValue.SpawnHeightOffset"
+            },
+            "Type": "Float",
+            "Float": 0
+          },
+          {
+            "TypeTag": {
+              "TagName": "SW.KeyValue.RandomOffsetMaxDistance"
+            },
+            "Type": "Vector",
+            "Vector": {
+              "X": 0,
+              "Y": 0,
+              "Z": 0
+            }
+          }
+        ],
+        "CommonKeyValues": [
+          {
+            "TypeTag": {
+              "TagName": "SW.KeyValue.TimeOfDay"
+            },
+            "Type": "GameplayTagContainer"
+          },
+          {
+            "TypeTag": {
+              "TagName": "SW.KeyValue.InteractionEvent"
+            },
+            "Type": "GameplayTag",
+            "GameplayTag": {
+              "TagName": "None"
+            }
+          },
+          {
+            "TypeTag": {
+              "TagName": "SW.KeyValue.TargetDistanceMax"
+            },
+            "Type": "Float",
+            "Float": 0
+          },
+          {
+            "TypeTag": {
+              "TagName": "SW.KeyValue.TargetDistanceMin"
+            },
+            "Type": "Float",
+            "Float": 0
+          },
+          {
+            "TypeTag": {
+              "TagName": "SW.KeyValue.ActivationChance"
+            },
+            "Type": "Int",
+            "Int": 100
+          },
+          {
+            "TypeTag": {
+              "TagName": "SW.KeyValue.CooldownDuration"
+            },
+            "Type": "Float",
+            "Float": 0
+          },
+          {
+            "TypeTag": {
+              "TagName": "SW.KeyValue.ActivationFailedCues"
+            },
+            "Type": "GameplayTagContainer"
+          },
+          {
+            "TypeTag": {
+              "TagName": "SW.KeyValue.SelfBlockActivationTags"
+            },
+            "Type": "GameplayTagContainer"
+          },
+          {
+            "TypeTag": {
+              "TagName": "SW.KeyValue.SelfRequireActivationTags"
+            },
+            "Type": "GameplayTagContainer"
+          },
+          {
+            "TypeTag": {
+              "TagName": "SW.KeyValue.TargetBlockActivationTags"
+            },
+            "Type": "GameplayTagContainer"
+          },
+          {
+            "TypeTag": {
+              "TagName": "SW.KeyValue.TargetRequireActivationTags"
+            },
+            "Type": "GameplayTagContainer"
+          },
+          {
+            "TypeTag": {
+              "TagName": "SW.KeyValue.AbilityCanBeRetriggeredWhenActive"
+            },
+            "Type": "Bool",
+            "Bool": false
+          }
+        ]
+      }
+    ],
+    "AvailabilityData": {
+      "bAlwaysAvailable": true,
+      "UpsellProduct": {
+        "TagName": "None"
+      }
+    }
+  }
+]
