@@ -1,13 +1,9 @@
-# .NET / NeoRune build output
-**/bin/
-**/obj/
-RuntimeMod/.vs/
-RuntimeMod/.idea/
-
-# Local developer configuration and tools
-.tooling/
-.vs/
-.idea/
-
-# Generated release output
+__pycache__/
+*.pak
+*.exe
+*.dll
+*.zip
+*.spec
+build/
+dist/
 Release/
