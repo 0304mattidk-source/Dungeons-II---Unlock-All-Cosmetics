@@ -7,7 +7,7 @@ using UE.Engine;
 namespace UnlockAllCosmetics;
 
 [ModSetting.Heading("Cosmetic discovery")]
-[ModSetting.Text("runtime_info", "Runtime scan", "Scans the game's live Asset Registry when a level loads.")]
+[ModSetting.Text("Scans the game's live Asset Registry when a level loads.")]
 [ModSetting.EventButton("rescan", "Scan cosmetics again", ButtonText = "Scan now")]
 public class ModActor : AActor, IModSettings
 {
