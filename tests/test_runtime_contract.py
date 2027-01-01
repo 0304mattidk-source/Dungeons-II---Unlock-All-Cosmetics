@@ -32,6 +32,7 @@ class RuntimeContractTests(unittest.TestCase):
         self.assertIn('[ModSetting.EventButton("full_audit"', self.source)
         self.assertIn('else if (id == "full_audit")', self.source)
         self.assertIn("registry.GetAllAssets(out var allAssets, false)", self.source)
+        self.assertNotIn(".Sort()", self.source)
         self.assertIn("AuditAllRegisteredAssets();", self.source)
         self.assertIn("Full Asset Registry audit inspected", self.source)
 
