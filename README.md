@@ -95,7 +95,7 @@ The script verifies the Mod Kit, copies this project's metadata and source folde
 
 Do not commit the game's original archives, executables, extracted proprietary assets, encryption keys, or personal installation paths.
 
-## Automatic in-game asset discovery
+## Automatic game asset discovery
 
 The project now includes `scripts/scan_game_cosmetics.py`. It can inspect the installed game's cooked Asset Registry automatically using the local Mod Kit's `repak.exe` and `retoc.exe` tools. It looks for package names beginning with:
 
