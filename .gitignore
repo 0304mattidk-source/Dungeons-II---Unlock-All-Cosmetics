@@ -1,0 +1,19 @@
+# Unreal Engine generated files
+Binaries/
+DerivedDataCache/
+Intermediate/
+Saved/
+.vs/
+.idea/
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Local machine paths from the Mod Kit
+Settings/editor_directory.txt
+Settings/game_directory.txt
+
+# Generated outputs
+Exported\ Textures/
+Release/
