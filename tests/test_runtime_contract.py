@@ -34,6 +34,7 @@ class RuntimeContractTests(unittest.TestCase):
 
     def test_release_workflow_builds_and_uploads_zip(self):
         self.assertIn('tags:', self.release)
+        self.assertIn('- "v*"', self.release)
         self.assertIn('runs-on: windows-latest', self.release)
         self.assertIn('setup-dotnet@v4', self.release)
         self.assertIn('Release/UnlockAllCosmetics.zip', self.release)
